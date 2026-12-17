@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head><title>Student CRUD</title></head>
+<body>
+  <h2>Add Student</h2>
+  <form method="post" action="{% url 'add' %}">
+    {% csrf_token %}
+    <input type="text" name="name" placeholder="Name" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <button type="submit">Add</button>
+  </form>
+
+  <h2>Student Records</h2>
+  <table border="1" cellpadding="8">
+    <tr><th>ID</th><th>Name</th><th>Email</th><th>Update</th><th>Delete</th></tr>
+    {% for s in students %}
+    <tr>
+      <td>{{ s.id }}</td>
+      <td>{{ s.name }}</td>
+      <td>{{ s.email }}</td>
+      <td>
+        <form method="post" action="{% url 'update' s.id %}">
+          {% csrf_token %}
+          <input type="text" name="name" value="{{ s.name }}" required>
+          <input type="email" name="email" value="{{ s.email }}" required>
+          <button type="submit">Update</button>
+        </form>
+      </td>
+      <td>
+        <form method="post" action="{% url 'delete' s.id %}">
+          {% csrf_token %}
+          <button type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">No records yet</td></tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
